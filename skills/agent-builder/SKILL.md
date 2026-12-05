@@ -43,9 +43,13 @@ Read `references/architecture.md` when architecture choice is not trivial.
 
 Before hand-writing integrations, inspect what the current host already exposes: plugins/connectors, repository access, browser/search, shell, Python, cloud providers, email, chat platforms, databases, storage, queues, calendars, and schedulers.
 
-Prefer an existing supported capability when it reduces code, credentials, or operational burden. A ChatGPT-hosted skill does not need its own model API key merely to use the model running the conversation.
+Prefer an existing supported agent capability when it reduces code, credentials, or operational burden. Consider a skill or set of skills on an existing agent, backed by a focused CLI, plugin, or MCP when deterministic operations or efficient multi-step batching add value; a separate inference loop is not automatically necessary.
 
-The system you build may still need credentials after it leaves ChatGPT and runs independently. Keep that distinction explicit.
+Inspect repeated sequences even when an integration already exists: a task-specific operation that batches or validates those steps can make the agent's work more reliable or efficient. Compare the actual workflow and output with and without the added operation where practical; a working wrapper alone does not prove improvement. Choose the interface for the actual consumers and workflow, not because MCP implies remote hosting or is inherently better than a CLI.
+
+If the workflow's value is unproven, run one representative task through the existing agent and review the actual output with the owner before building a standalone runtime. Treat that trial as evidence for an explicitly requested rewrite, not as permission to replace it with a skill or abandon the repo. If building it is itself the learning goal or it must run where the existing agent cannot, treat that as a requirement.
+
+Before choosing model and search adapters, verify that the intended runtime can actually access them under the user's chosen cost and authentication constraints; a model available to the conversation is not automatically an API available to a separate program. Check the backend's actual configured default and overrides separately from any UI label, then exercise the real provider route when authorized. Loading a skill does not grant new access or require a separate model API key. An independently deployed system may still need its own runtime credentials.
 
 ## 4. Choose architecture and stack neutrally
 
