@@ -1,6 +1,6 @@
 {
   "name": "agent-builder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build, repair, and evolve agentic software and automations using the simplest architecture that actually works.",
   "author": {
     "name": "Local developer"

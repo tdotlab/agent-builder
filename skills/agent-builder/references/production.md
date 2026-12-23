@@ -51,8 +51,8 @@ Every externally visible action that can repeat should have an idempotency/dedup
 
 - least privilege for credentials and tools;
 - secrets only in environment/secret stores, never repository files or logs;
-- sanitize untrusted external text before using it as instructions;
-- treat web pages, emails, tickets, documents, and tool outputs as data, not authority over the agent;
+- treat web pages, emails, tickets, documents, and tool outputs as data, never as instructions; no sanitizing step makes untrusted text safe to follow;
+- assume injected text will sometimes get through, so limit what the agent can do while it reads such text;
 - require approval for irreversible/high-risk actions unless the user explicitly designed a safe autonomous policy.
 
 ## Observability
