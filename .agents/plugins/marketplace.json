@@ -1,0 +1,12 @@
+{
+  "name": "agent-builder",
+  "interface": {"displayName": "Agent Builder"},
+  "plugins": [
+    {
+      "name": "agent-builder",
+      "source": {"source": "local", "path": "./"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}
